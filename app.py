@@ -1,5 +1,5 @@
 import streamlit as st
-import google import genai
+from google import genai
 
 # ---------------- API CONFIG ----------------
 client = genai.Client(api_key=st.secrets["GOOGLE_API_KEY"])
