@@ -1,9 +1,9 @@
 import streamlit as st
-import google.generativeai as genai
+import google import genai
 
 # ---------------- API CONFIG ----------------
-genai.configure(api_key="AQ.Ab8RN6Iyk0E-rT6UGumjMuWndoxUWKPLMYL_QkSF9nGWFHdx-A")
-model = genai.GenerativeModel("models/gemini-2.5-flash")
+client = genai.Client(api_key=st.secrets["GOOGLE_API_KEY"])
+
 
 # ---------------- PAGE CONFIG ----------------
 st.set_page_config(page_title="AI-Powered Study Buddy", layout="wide")
