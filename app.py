@@ -3,6 +3,12 @@ from google import genai
 
 # ---------------- API CONFIG ----------------
 client = genai.Client(api_key=st.secrets["GOOGLE_API_KEY"])
+def get_response(prompt):
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt,
+    )
+    return response.text
 
 
 # ---------------- PAGE CONFIG ----------------
@@ -17,10 +23,6 @@ feature = st.selectbox(
     "Choose Feature",
     ["Explain Topic", "Summarize Notes", "Generate Quiz", "Generate Flashcards"]
 )
-
-# ---------------- FUNCTION ----------------
-def get_response(prompt):
-    return model.generate_content(prompt).text
 
 # ======================================================
 # 1. EXPLAIN TOPIC
