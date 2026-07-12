@@ -4,11 +4,16 @@ from google import genai
 # ---------------- API CONFIG ----------------
 client = genai.Client(api_key=st.secrets["GOOGLE_API_KEY"])
 def get_response(prompt):
-    response = client.models.generate_content(
+    try:
+        response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=prompt,
     )
     return response.text
+ except Exception as e:
+        st.error(f"Gemini Error: {e}")
+        return None
+
 
 
 # ---------------- PAGE CONFIG ----------------
